@@ -1,4 +1,7 @@
-# SQLITE Tools
+# Why?
+Sqlite is not a highly performant database solution, so proper maintenance on the very rapidly expanding blockchain DB will drastically improve the performance of the chia client. Vacuuming the database removes blanks that have crept in between tables as data gets shuffled around, and also rearranges the data in an easier to access manner. This results in removing a few GB of useless data, and making the database perform significantly better, resulting in faster chia client startup, and less loss of sync.
+
+## SQLITE Tools
 For windows, visit https://www.sqlite.org/download.html and download the sqlite tools that contains the sqlite3.exe\ 
 Alternatively you can use Windows Subsystem for Linux and install the sqlite package from the distribution repo. _A note on WSL: sqlite3 can not make a "live backup" using vacuum into while the DB is being accessed due to lockfile limitations, you can still use either vacuum or vacuum into on a non-running database._
 
