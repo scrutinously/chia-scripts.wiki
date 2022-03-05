@@ -1,5 +1,5 @@
 # Why?
-Sqlite is not a highly performant database solution, so proper maintenance on the very rapidly expanding blockchain DB will drastically improve the performance of the chia client. Vacuuming the database removes blanks that have crept in between tables as data gets shuffled around, and also rearranges the data in an easier to access manner. This results in removing a few GB of useless data, and making the database perform significantly better, resulting in faster chia client startup, and less loss of sync.
+Sqlite is not a highly performant database solution, so proper maintenance on the rapidly growing blockchain DB will significantly improve the performance of the chia client. Vacuuming the database removes blank spaces that have crept in between table entries as data gets shuffled around, and also rearranges the data in an easier to access manner. This results in removing a few GB of useless data, and making the database perform significantly better, resulting in faster chia client startup and less loss of sync.
 
 ## SQLITE Tools
 For windows, visit https://www.sqlite.org/download.html and download the sqlite tools that contains the sqlite3.exe\ 
