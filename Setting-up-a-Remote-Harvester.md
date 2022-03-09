@@ -5,20 +5,20 @@ Some people have a dedicated farmer and a dedicated plotter, then move the fille
 
 To establish this, we follow the guide available here: https://github.com/Chia-Network/chia-blockchain/wiki/Farming-on-many-machines
 ## Getting Started
-To start off you need at least two systems, the IP address of your currently farming computer, and the private ssl certificates from your farmer, which you can put on a thumb drive for this purpose.
+1) To start off you need at least two systems, the IP address of your currently farming computer, and the private ssl certificates from your farmer, which you can put on a thumb drive for this purpose.
 
 To get the certificate files, on your _Farming machine_ navigate to the .chia directory's ssl folder, located at:\
 Linux: `/home/<username>/.chia/mainnet/config/ssl`\
 Windows: `C:\Users\<username>\.chia\mainnet\config\ssl`\
 Copy the entire `ca` directory to your thumb drive, or transfer it over the network.
 
-On the machine that will be the remote harvester, install chia, but do not start the app. On Linux the best method is to install from source using the instructions [here](https://github.com/Chia-Network/chia-blockchain/wiki/INSTALL#install-from-source). On windows download the same release that is running on your farmer. **Again, do not start the app!**
+2) On the machine that will be the remote harvester, install chia, but do not start the app. On Linux the best method is to install from source using the instructions [here](https://github.com/Chia-Network/chia-blockchain/wiki/INSTALL#install-from-source). On windows download the same release that is running on your farmer. **Again, do not start the app!**
 
-Next we will initialize the install using the certificates from our farmer. On Linux, mount the thumb drive to an easy path. On windows, note the drive letter of the thumb drive, for this example I will be using `G:`.\
+3) Next we will initialize the install using the certificates from our farmer. On Linux, mount the thumb drive to an easy path. On windows, note the drive letter of the thumb drive, for this example I will be using `G:`.\
 Linux: If you followed the Install from source instructions above, you should be in the (venv) in chia-blockchain directory, so run `chia init` to generate our initial configuration, then run `chia init -c /path/to/ca`\
 Windows: open powershell and paste this alias `new-alias chia $ENV:LOCALAPPDATA\chia-blockchain\app-*\resources\app.asar.unpacked\daemon\chia.exe` and then run `chia inti` and then `chia init -c G:\ca` (replacing G:\ with the proper directory to the ca folder we copied).
 
-Now edit the config.yaml on the _Harvester machine_ located at .chia/mainnet/config/config.yaml. Scroll down until you find the `harvester:` section and edit the `farmer_peer:` section to look like this (there may be other text between `harvester:` and `farmer_peer:` that is fine, the order does not matter):
+4) Now edit the config.yaml on the _Harvester machine_ located at .chia/mainnet/config/config.yaml. Scroll down until you find the `harvester:` section and edit the `farmer_peer:` section to look like this (there may be other text between `harvester:` and `farmer_peer:` that is fine, the order does not matter):
 ```
 harvester:
   farmer_peer:
