@@ -5,8 +5,7 @@ Some people have a dedicated farmer and a dedicated plotter, then move the fille
 
 To establish this, we follow the guide available here: https://github.com/Chia-Network/chia-blockchain/wiki/Farming-on-many-machines
 ## Getting Started
-1) To start off you need at least two systems, the IP address of your currently farming computer, and the private ssl certificates from your farmer, which you can put on a thumb drive for this purpose.
-
+1) To start off you need at least two systems, the IP address of your currently farming computer, and the private ssl certificates from your farmer, which you can put on a thumb drive for this purpose.\
 To get the certificate files, on your _Farming machine_ navigate to the .chia directory's ssl folder, located at:\
 Linux: `/home/<username>/.chia/mainnet/config/ssl`\
 Windows: `C:\Users\<username>\.chia\mainnet\config\ssl`\
