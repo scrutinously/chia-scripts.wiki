@@ -41,7 +41,7 @@ or
 ```
 You can also add plot directories at any time using `chia plots add -d <directory path>`. Please don't use spaces in your directory names.
 ## Ready to Start
-The harvester is now configured and ready to run. To start the harvester, simply run: `chia start harvester`. After a short while, you should see your harvester's IP appear on your farmer's client. To stop the harvester run `chia stop harvester
+The harvester is now configured and ready to run. To start the harvester, simply run: `chia start harvester`. After a short while, you should see your harvester's IP appear on your farmer's client. To stop the harvester run `chia stop harvester`.
 
 If the IP and plots of your _Harvester machine_ are not visible on your _Farmer machine_, check your firewall settings to allow ports 8447 and 8448, or on windows firewall, allow access to all the chia.exe processes.
 
