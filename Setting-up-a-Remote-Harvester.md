@@ -11,7 +11,7 @@ Linux: `/home/<username>/.chia/mainnet/config/ssl`\
 Windows: `C:\Users\<username>\.chia\mainnet\config\ssl`\
 Copy the entire `ca` directory to your thumb drive, or transfer it over the network.
 
-2) On the machine that will be the remote harvester, install chia, but do not start the app. On Linux the best method is to install from source using the instructions [here](https://github.com/Chia-Network/chia-blockchain/wiki/INSTALL#install-from-source). On windows download the same release that is running on your farmer. **Again, do not start the app!**
+2) On the _Harvester machine_, install chia, but do not start the app. On Linux the best method is to install from source using the instructions [here](https://github.com/Chia-Network/chia-blockchain/wiki/INSTALL#install-from-source). On windows download the same release that is running on your farmer. **Again, do not start the app!**
 
 3) Next we will initialize the install using the certificates from our farmer. On Linux, mount the thumb drive to an easy path. On windows, note the drive letter of the thumb drive, for this example I will be using `G:`.\
 Linux: If you followed the Install from source instructions above, you should be in the (venv) in chia-blockchain directory, so run `chia init` to generate our initial configuration, then run `chia init -c /path/to/ca`\
