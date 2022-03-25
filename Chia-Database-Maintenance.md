@@ -15,6 +15,7 @@ Linux: `/home/<username>/.chia/mainnet/db`
 
 Stop the chia client, and ensure no chia processes are running. When chia is stopped, you should not see sqlite-shm and sqlite-wal files in the db directory.\
 To vacuum the database, run: `sqlite3 blockchain_v1_mainnet.sqlite 'VACUUM; '` \
+On Windows, run the sqlite3.exe, then run `sqlite3 blockchain_v1_mainnet.sqlite VACUUM;`\
 This will take some time to run, once complete restart chia.
 
 ## Using vacuum into to create a live backup
