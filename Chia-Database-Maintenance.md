@@ -31,6 +31,8 @@ mv backup.sqlite blockchain_v1_mainnet.sqlite
 Then simply start chia as you normally would.
 
 ## Vacuuming the in place DB
+**NOTE: This method does not save space, it actually does 2 full re-writes of the database (taking up 3 times the size on disk) and takes significantly longer than `vacuum into`. It is strongly recommended to always use `vacuum into` instead of just `vacuum`.**
+
 Using the command line, navigate to the directory where the DB is located using `cd`.\
 Windows: `C:\Users\<username>\.chia\mainnet\db`\
 Linux: `/home/<username>/.chia/mainnet/db`
@@ -38,7 +40,7 @@ Linux: `/home/<username>/.chia/mainnet/db`
 Stop the chia client, and ensure no chia processes are running. When chia is stopped, you should not see sqlite-shm and sqlite-wal files in the db directory.\
 To vacuum the database, run: `sqlite3 blockchain_v1_mainnet.sqlite 'VACUUM; '` \
 On Windows, run the sqlite3.exe, then run `sqlite3 blockchain_v1_mainnet.sqlite VACUUM;`\
-This will take some time to run, once complete restart chia. **This method does not save space, it actually does 2 full re-writes of the database (taking up 3 times the size on disk) and takes significantly longer than `vacuum into`. It is strongly recommended to always use `vacuum into` instead of just `vacuum`.**
+This will take some time to run, once complete restart chia.
 
 ## Adding chia binaries to your PATH
 Linux source-code install: `export PATH=$PATH:~/chia-blockchain/venv/bin`\
