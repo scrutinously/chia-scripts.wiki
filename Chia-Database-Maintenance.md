@@ -31,7 +31,9 @@ mv backup.sqlite blockchain_v1_mainnet.sqlite
 Then simply start chia as you normally would.
 
 ## Vacuuming the in place DB
-**NOTE: This method does not save space, it actually does 2 full re-writes of the database (taking up 3 times the size on disk) and takes significantly longer than `vacuum into`. It is strongly recommended to always use `vacuum into` instead of just `vacuum`.**
+**NOTE: This method does not save space, it actually does 2 full re-writes of the database (taking up 3 times the size on disk) and takes significantly longer than `vacuum into`. It is strongly recommended to always use `vacuum into` instead of just `vacuum`.** \
+`sqlite3 blockchain_v1_mainnet.sqlite 'VACUUM; '  10401.40s user 822.94s system 91% cpu 3:25:27.11 total` vs \
+`sqlite3 blockchain_v1_mainnet.sqlite "vacuum into 'chia.sqlite'" 195.89s user 318.79s system 30% cpu 28:25.33 total` from the same database file.
 
 Using the command line, navigate to the directory where the DB is located using `cd`.\
 Windows: `C:\Users\<username>\.chia\mainnet\db`\
