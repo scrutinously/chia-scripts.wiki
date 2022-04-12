@@ -76,3 +76,14 @@ vgchange -a y vgname
 mount /dev/vgname/lvname /mnt/lvplots 
 ```
 You can have the script run at startup using systemd, just make sure it runs after the mount events.
+
+To prevent the loops from stalling system shutdown, it's also a good idea to run a script to disable them prior to shutting down:
+```
+#!/usr/bin/bash
+
+umount /mnt/lvplots
+
+losetup -d /dev/loop1
+losetup -d /dev/loop2
+losetup -d /dev/loop3
+```
