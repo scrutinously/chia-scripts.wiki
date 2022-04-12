@@ -2,9 +2,12 @@
 The concept of replotting from k32s to a mixture of k32, k33, and k34 to fill up drives is tedious, time consuming, and wasteful. Instead, it is possible to combine the leftover space using loopback devices and multiple device tools like Logical Volume Manager (LVM).
 
 ## Basic Structure
-Nearly every drive size (other than 16tb) will have various amounts of leftover space after being filled with k32. With plots made by Mad Max and Bladebit plotters, this is a highly predictable amount due to truncated table sizes. With the official chia plotter, slight variations in plot size may make this less predictable. As a simple example, 10TB drives will end up with 90-92GiB left over after being filled with plots.\
+Nearly every drive size (other than 16tb) will have various amounts of leftover space after being filled with k32. With plots made by Mad Max and Bladebit plotters, this is a highly predictable amount due to truncated table sizes. With the official chia plotter, slight variations in plot size may make this less predictable. As a simple example, 10TB drives will end up with 91 k32 plots and 90-92GiB left over after being filled with plots when using the following format options:
+```
+# mkfs.ext4 -m 0 -O ^has_journal -T largefile4 /dev/sdx1
+```
 
-Let's assume we have two 10TB drives which can hold 91 plots each and have 90GiB left over. Rather than letting that space sit there, we can instead create an .img file to take up the remaining space on the drive, mount that .img file as a loopback device, and then use LVM to concatenate all of the space contained in those loopback devices together.
+Let's assume we have two 10TB drives which can hold 91 plots each and have 90GiB left over. Rather than deleting some plots and replotting k33/k34 or letting that space sit there, we can instead create an .img file to take up the remaining space on the drive, mount that .img file as a loopback device, and then use LVM to concatenate all of the space contained in those loopback devices together.
 
 **Downside of loopback devices: they are not persistent after reboot, so they must be recreated after each startup which can be automated with a script.**
 
