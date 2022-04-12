@@ -21,6 +21,7 @@ Logical Volumes are a logical block device that is made up of portions of the Vo
 To create a logical volume, you must first assign a block device as a physical volume, then assign that physical volume to a volume group, and then create a logical volume from the extents of the volume group. Logical volumes are concatenated (additional device extents are added after the end of previous drive extents) by default, but can also be striped or mirrored just like raid as well. With concatenated volumes, there is much less risk of losing the entire volume's worth of data on a single device failure. You can attempt to remove the missing extents from the VG, and then use `dd` to byte-for-byte copy the remaining data to some temporary space and recover any complete plot files.
 
 ## Example of a simple two device concatenation using loopback devices
+**These examples assume a drive naming convention of /mnt/plot<number> and that no loops are currently mounted. If you have snaps installed on ubuntu, they will be using the first available loop devices.**
 In this example we will create an LV from the previous example of two 10TB drives' leftover space:
 ```
 $ fallocate -l 90G /mnt/plot1/plot1.img
@@ -50,6 +51,8 @@ In this example we will add a third 10TB drive's leftover space to the previousl
 $ fallocate -l 90G /mnt/plot3/plot3.img
 
 # losetup /dev/loop3 /mnt/plot3/plot3.img
+
+# pvcreate /dev/loop3
 
 # vgextend vgname /dev/loop3
 
@@ -86,4 +89,31 @@ umount /mnt/lvplots
 losetup -d /dev/loop1
 losetup -d /dev/loop2
 losetup -d /dev/loop3
+```
+
+## Additional Considerations
+Using 100%FREE when creating the logical volume is fine if you intend to never adjust your hardware setup, but can be slightly inconvenient if you have to remove a drive. Instead you can leave a portion of the extents free so it is simpler to rearrange the Volume Group without having to shrink the Logical Volume and filesystem. As an alternative to this, you can use a spare drive as a temporary PV in the Volume Group just to hold the extents from the drive you are moving until you replace it.
+
+A good practice might be to only assign extents in amounts equal to k32 plots. For example, if we have our 3 10TB drives from the previous examples, we would have 270GiB available to our logical volume, but this is not enough to fit 3x k32 plots so another ~66GiB would go to waste. Instead we could choose to only assign around 206GiB to the logical volume during creation like so: `lvcreate -n lvname -L 206G vgname`. This still leaves 66GiB unassigned, but will be easier to adjust extents later. If we were to then add another 10TB drive with another 90GiB to our VG, there would then be 360GiB available, so enough for an additional plot: `lvextend -r -L +103G vgname/lvname`. This still leaves 51GiB unassigned, but in the event we had to remove one of those drives, now we just need a temporary location for 40GiB of extents instead of a full 90GiB, and we shouldn't need to shrink the filesystem (which is always a risky operation). 
+
+### Removing a single drive from your Logical Volume using temporary space
+If you would like to always have the ability to remove any drive at any time, you can create a temporary loop device on your root drive that matches the largest loop device from any of your drives. Then when you desire to remove the drive, simply add that loop device as a PV, then add it to the VG of your plots. Unmount the logical volume and then you need to move the physical extents (PE) off of the loop device of the drive you wish to remove, then you can remove the PV from the VG, remove the PV from the PV list, and finally, destroy the loop device. Here's an example of the full process if we wanted to remove the second 10TB drive:
+```
+$ fallocate -l 90G /home/username/tempPV.img
+
+# losetup /dev/loop4 /home/username/tempPV.img
+
+# pvcreate /dev/loop4
+
+# vgextend vgname /dev/loop4
+
+# umount /mnt/lvplots
+
+# pvmove /dev/loop2
+
+# vgreduce vgname /dev/loop2
+
+# pvremove /dev/loop2
+
+# losetup -d /dev/loop2
 ```
