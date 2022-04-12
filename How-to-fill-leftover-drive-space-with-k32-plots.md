@@ -1,0 +1,75 @@
+# How to fit more plots on your drives without replotting
+The concept of replotting from k32s to a mixture of k32, k33, and k34 to fill up drives is tedious, time consuming, and wasteful. Instead, it is possible to combine the leftover space using loopback devices and multiple device tools like Logical Volume Manager (LVM).
+
+## Basic Structure
+Nearly every drive size (other than 16tb) will have various amounts of leftover space after being filled with k32. With plots made by Mad Max and Bladebit plotters, this is a highly predictable amount due to truncated table sizes. With the official chia plotter, slight variations in plot size may make this less predictable. As a simple example, 10TB drives will end up with 90-92GiB left over after being filled with plots.\
+
+Let's assume we have two 10TB drives which can hold 91 plots each and have 90GiB left over. Rather than letting that space sit there, we can instead create an .img file to take up the remaining space on the drive, mount that .img file as a loopback device, and then use LVM to concatenate all of the space contained in those loopback devices together.
+
+**Downside of loopback devices: they are not persistent after reboot, so they must be recreated after each startup which can be automated with a script.**
+
+### LVM Primer
+LVM consists of three layers: Physical Volumes (PV), Volume Groups (VG), and Logical Volumes (LV).
+
+Physical Volumes are block devices that have been passed through to LVM for use.\
+Volume Groups are groups of passed through physical volumes that are available to be assigned to a logical volume.\
+Logical Volumes are a logical block device that is made up of portions of the Volume Group they fall under.
+
+To create a logical volume, you must first assign a block device as a physical volume, then assign that physical volume to a volume group, and then create a logical volume from the extents of the volume group. Logical volumes are concatenated (additional device extents are added after the end of previous drive extents) by default, but can also be striped or mirrored just like raid as well. With concatenated volumes, there is much less risk of losing the entire volume's worth of data on a single device failure. You can attempt to remove the missing extents from the VG, and then use `dd` to byte-for-byte copy the remaining data to some temporary space and recover any complete plot files.
+
+## Example of a simple two device concatenation using loopback devices
+In this example we will create an LV from the previous example of two 10TB drives' leftover space:
+```
+$ fallocate -l 90G /mnt/plot1/plot1.img
+
+$ fallocate -l 90G /mnt/plot2/plot2.img
+
+# losetup /dev/loop1 /mnt/plot1/plot1.img
+
+# losetup /dev/loop2 /mnt/plot2/plot2.img
+
+# pvcreate /dev/loop1 /dev/loop2
+
+# vgcreate vgname /dev/loop1 /dev/loop2
+
+# lvcreate -n lvname -l 100%FREE vgname
+
+# mkfs.ext4 -m 0 -O ^has_journal -T largefile4 /dev/vgname/lvname
+
+# mkdir /mnt/lvplots
+
+# mount /dev/vgname/lvname /mnt/lvplots
+```
+
+## Adding additional space to an existing Logical Volume
+In this example we will add a third 10TB drive's leftover space to the previously created Logical Volume:
+```
+$ fallocate -l 90G /mnt/plot3/plot3.img
+
+# losetup /dev/loop3 /mnt/plot3/plot3.img
+
+# vgextend vgname /dev/loop3
+
+# umount /mnt/lvplots
+
+# lvextend -r -l +100%FREE vgname/lvname
+
+# mount /dev/vgname/lvname /mnt/lvplots
+```
+
+## Example loop setup script
+This is a basic script that can be run at startup as root after all drives have been mounted:
+```
+#!/usr/bin/bash
+
+losetup /dev/loop1 /mnt/plot1/plot1.img
+losetup /dev/loop2 /mnt/plot2/plot2.img
+losetup /dev/loop3 /mnt/plot3/plot3.img
+
+# Sometimes it takes a moment for the volume group to recognize itself after initial loop re-creation, 
+# this command should ensure that it is running before the mount command.
+vgchange -a y vgname 
+
+mount /dev/vgname/lvname /mnt/lvplots 
+```
+You can have the script run at startup using systemd, just make sure it runs after the mount events.
