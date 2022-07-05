@@ -84,14 +84,15 @@ Using the RPC NFT minting guide located [here](https://docs.chia.net/docs/12rpcs
     "meta_hash": "d2397ec3c236950d4c4793b45d1c228788af7d84de57af865d5d9b335229a2ff",
     "license_uris": ["https://vgowprh5i3k5nkq4cxcctpzoflomoabq5k5kzqcyldr4brs6.arweave.net/qZ1nxP1G1daqHBXEKb-8uKtzHADDquqzAWFjjwM_Zew"],
     "license_hash": "270ac935b3f45d71b50fbe395f81ce099d76efd8e3a7c0e622712e2aa2e338af",
-    "series_number": 8,
-    "series_total": 69,
+    "series_number": 1,
+    "series_total": 1,
     "royalty_address": "xch1rtgkqnqfr8na9hg7atuwmmuvtcf2qp0ugs7faqvxw7pk0c6llqsqryz4my",
     "target_address": "xch1rtgkqnqfr8na9hg7atuwmmuvtcf2qp0ugs7faqvxw7pk0c6llqsqryz4my",
     "royalty_percentage": 100
 }
 ```
-There are a few things to note here. I have used 2 URIs for the data and metadata, in this specific case adding the `ar://` addresses in case anyone is using an arweave app to download files. The license URI is only a single link, but it still must entered as an array. This is NFT number 8 in the series, which has a total of 69 NFTs. The `royalty_address` and `target_address` are the same in this example. They can be any address you want, and the target address can be omitted, it will just go to a receive address in your wallet when minted. The `royalty_percentage` is 1%, as per the chia documentation, the royalty percent is multiplied by 100. The `wallet_id` will be the NFT wallet you created at the beginning. During times of high network usage, it would be highly recommended to include a fee. (When minting with CLI, the fee is in XCH, when minting with RPC, the fee is in mojos, do not mix these up).
+There are a few things to note here. I have used 2 URIs for the data and metadata, in this specific case adding the `ar://` addresses in case anyone is using an arweave app to download files. The license URI is only a single link, but it still must entered as an array. This is NFT number 8 in the series, which has a total of 69 NFTs. The `royalty_address` and `target_address` are the same in this example. They can be any address you want, and the target address can be omitted, it will just go to a receive address in your wallet when minted. The `royalty_percentage` is 1%, as per the chia documentation, the royalty percent is multiplied by 100. The `wallet_id` will be the NFT wallet you created at the beginning. During times of high network usage, it would be highly recommended to include a fee. (When minting with CLI, the fee is in XCH, when minting with RPC, the fee is in mojos, do not mix these up).\
+**- UPDATE:** From the devs on keybase, the wording used in 1.4 for `"series_number"` and `"series_total"` is not accurate, and they are meant to be used as "editions" for when you mint multiple copies of the same data/metadata (e.g. you mint 20 baseball cards of Joe Nobody, you have "edition" 1 through 20). In version 1.4.1 these options during minting will be reworded to "editions". For tracking the series number in collections, you can use an attribute type field in the metadata, or do what most people do and put the number in the name and or description.
 ### Ready to Mint
 Now that everything has been prepared, we can mint the NFT very easily with:
 ```
