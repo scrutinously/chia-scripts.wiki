@@ -14,7 +14,7 @@ This is the most important phase of minting an NFT, making sure you have everyth
 Currently people are using image files, but since this is just going to be a link in the NFT, it can be anything. Create your image and upload it to the appropriate source.
 ### Metadata payload
 This is the most important part to make sure your NFT displays correctly when inspecting it on websites and in the client. Without metadata, your NFT will just be a nameless image. There is a json schema file located [here](https://github.com/Chia-Network/chips/blob/dc2e294b489ca0201a8e0f5ee9310650106bf7d2/assets/chip-0007/schema.json) and a schema validator [here](https://www.jsonschemavalidator.net/s/0Aw7Bmlb). Example metadata.json:
-```
+```json
 {
     "name": "Did you see anything?",
     "description": "Good, knock next time.",
@@ -75,7 +75,7 @@ $ curl -s https://vgowprh5i3k5nkq4cxcctpzoflomoabq5k5kzqcyldr4brs6.arweave.net/q
 Once we've verified the hashes match, we can write the minting json.
 ### Minting JSON file
 Using the RPC NFT minting guide located [here](https://docs.chia.net/docs/12rpcs/nft_rpcs#nft_mint_nft) we will create a JSON formatted file to more easily mint the NFT. Using all of the information we have gathered, it will look something like this:
-```
+```json
 {
     "wallet_id": 6,
     "uris": ["https://mnjrjtdzc5ng6sq5ur3vt7dqcwop3hobgfc4qa4ouum5445c5poq.arweave.net/Y1MUzHkXWm9KHaR3WfxwFZz9ncExRcgDjqUZ3nOi690","ar://Y1MUzHkXWm9KHaR3WfxwFZz9ncExRcgDjqUZ3nOi690"],
