@@ -57,7 +57,7 @@ Once generated, add it to your metadata json.
 ### Hosting the files
 There are many options out there for hosting, just make sure the solution you choose does not change the file in any way by running that checksum. IPFS is a popular choice, such as https://nft.storage. The solution I chose was arweave, I sent some xch to kucoin, converted it to USDT, then converted that to AR and transferred to an arweave wallet. Then using https://ardrive.io, I connected the wallet and started uploading files. Typical couple hundred KB uploads have been around 0.00007 or less AR. Once the files are hosted, verify the hashes, and add the URLs to the minting json.
 ### Verifying File Hashes
-For this example I will assume we are minting an image NFT of a file named see-anything.jpg, with metadata named gm8.jpg, along with a license file called license.txt, and that these files are locally in the present working directory, as well as uploaded to arweave:
+For this example I will assume we are minting an image NFT of a file named see-anything.jpg, with metadata named gm8.json, along with a license file called license.txt, and that these files are locally in the present working directory, as well as uploaded to arweave:
 ```
 $ sha256sum see-anything.jpg
 18534cd1d3e7b2d2b5a6064beb4081dc0555d9f157d00da65df8b0a01e706c76  see-anything.jpg
