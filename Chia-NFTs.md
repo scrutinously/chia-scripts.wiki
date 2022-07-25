@@ -116,3 +116,27 @@ Much like above, we just switch the `-o` and `-r` options, in this example we'll
 ```
 chia wallet make_offer -o 3:50000 -r "nft105rwccplx6jcxnjp9w3aj0l7zlwme7zekppldqhg93nvd6l3dyzs5vpcy0":1 -m 0 -p SBX_offer_file2
 ```
+### Creating Offers via Chia RPC API
+The chia RPC allows passing a simple json to carry out the commands, so it makes automation of creating offers a bit simpler, below is an example json as well as the simple `chia rpc` command to execute it:
+```json
+{
+    "offer": {
+        "0xc541f3c2b8f01fb1a71cae1c0cd4e7121c8169876803cdb5558c4d2ff44bed07": -1,
+        "1": 100000000000
+    },
+    "fee": 0
+}
+```
+```
+chia rpc wallet create_offer_for_ids -j file.json
+```
+Notice that the launcher coinid is used rather than the nft id, this can be entered with or without the 0x in front to indicate hexadecimal. Also the way the client distinguishes what is being offered and what is being requested is by the value being positive or negative, in this case we are telling the wallet that we want to have 1 less of the NFT and 100000000000 more mojos (RPC uses mojos rather than xch like the CLI does).
+
+To convert your desired xch amount into mojos, simply multiply the xch value by 1,000,000,000,000.
+
+
+Lastly, an example using the RPC manually without a json (the json being passed directly via command line):
+```
+chia rpc wallet create_offer_for_ids '{"offer":{"abe84faa0e35188b3b177c519c767caad94a68dcd8096a1d8f3008e48d14cfc8": -1,"1": 100000000000},"fee": 4}'
+```
+There is an additional `driver_dict` optional parameter, but I do not know what it does or how to use it.
